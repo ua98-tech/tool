@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destiny Matrix | Discover Your Life Path</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9d4edd;
+            --primary-light: #c77dff;
+            --primary-dark: #7b2cbf;
+            --secondary: #ff9e00;
+            --accent: #00bbf9;
+            --text: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --bg-card-hover: #252525;
+            --border: #333;
+            --shadow: rgba(0, 0, 0, 0.5);
+            --success: #4cc9f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-light);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.1) 0%, rgba(18, 18, 18, 1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.03"><path fill="%239d4edd" d="M500,100 C723,100 900,277 900,500 C900,723 723,900 500,900 C277,900 100,723 100,500 C100,277 277,100 500,100 Z M500,150 C300,150 150,300 150,500 C150,700 300,850 500,850 C700,850 850,700 850,500 C850,300 700,150 500,150 Z M500,200 C327,200 200,327 200,500 C200,673 327,800 500,800 C673,800 800,673 800,500 C800,327 673,200 500,200 Z M500,250 C354,250 250,354 250,500 C250,646 354,750 500,750 C646,750 750,646 750,500 C750,354 646,250 500,250 Z M500,300 C381,300 300,381 300,500 C300,619 381,700 500,700 C619,700 700,619 700,500 C700,381 619,300 500,300 Z M500,350 C408,350 350,408 350,500 C350,592 408,650 500,650 C592,650 650,592 650,500 C650,408 592,350 500,350 Z M500,400 C435,400 400,435 400,500 C400,565 435,600 500,600 C565,600 600,565 600,500 C600,435 565,400 500,400 Z M500,450 C462,450 450,462 450,500 C450,538 462,550 500,550 C538,550 550,538 550,500 C550,462 538,450 500,450 Z"/></svg>');
+            background-size: cover;
+            opacity: 0.1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--text-secondary);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        /* Calculator Navigation Tabs */
+        .calc-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .calc-tab {
+            padding: 0.8rem 1.5rem;
+            background: var(--bg-card);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .calc-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .calc-tab:hover:not(.active) {
+            background: var(--bg-card-hover);
+            color: var(--text);
+        }
+
+        /* Calculator Form */
+        .calculator {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 1px solid var(--border);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .calculator h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-light);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-section-title i {
+            color: var(--secondary);
+        }
+
+        .form-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .input-group select, .input-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-dark);
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-group select:focus, .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(157, 78, 221, 0.2);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkbox-group label {
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .feature i {
+            color: var(--success);
+        }
+
+        /* Additional Options */
+        .additional-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .option-card {
+            background: var(--bg-dark);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .option-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .option-card.active {
+            border-color: var(--primary);
+            background: rgba(157, 78, 221, 0.1);
+        }
+
+        .option-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.2rem;
+        }
+
+        .option-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .option-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+        }
+
+        .benefit-card p {
+            color: var(--text-secondary);
+        }
+
+        /* How It Works */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--border);
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .step:hover .step-number {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .step h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .step p {
+            color: var(--text-secondary);
+            padding: 0 1rem;
+        }
+
+        /* Matrix Diagram */
+        .matrix-container {
+            display: flex;
+            justify-content: center;
+            margin: 3rem 0;
+        }
+
+        .matrix {
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+
+        .matrix-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--bg-card);
+        }
+
+        .matrix-circle:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .matrix-circle.center {
+            width: 100px;
+            height: 100px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+        }
+
+        .matrix-circle.inner {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .matrix-circle.outer {
+            width: 300px;
+            height: 300px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        .matrix-point {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .matrix-point:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.2);
+        }
+
+        /* Calculator Types */
+        .calculator-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .calc-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .calc-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .calc-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+        }
+
+        .calc-card ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .calc-card li {
+            padding: 0.3rem 0;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .calc-card li::before {
+            content: '•';
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Pricing */
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card.popular {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 1.8rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--success);
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            color: var(--primary-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border-radius: 30px 0 0 30px;
+            border: 1px solid var(--border);
+            background: var(--bg-dark);
+            color: var(--text);
+            outline: none;
+        }
+
+        .newsletter-form button {
+            padding: 0 1.5rem;
+            border-radius: 0 30px 30px 0;
+            border: none;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--primary-dark);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .steps {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .steps::before {
+                display: none;
+            }
+            
+            .step-number {
+                margin-bottom: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .form-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .matrix {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .matrix-circle.outer {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .matrix-circle.inner {
+                width: 170px;
+                height: 170px;
+            }
+            
+            .matrix-circle.center {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .calculator {
+                padding: 1.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .benefits-grid, .calculator-types, .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .calc-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .calc-tab {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-star-and-crescent"></i>
+                    <span>Destiny Matrix</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#calculators">Calculators</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="#" class="btn btn-outline">Log In</a>
+                    <a href="#pricing" class="btn btn-primary">Get Started</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Discover Your Destiny</h1>
+            <p>Calculate Your Destiny Matrix and unlock the secrets of your life path through ancient numerology wisdom based on 22 Tarot arcanas</p>
+            
+            <!-- Calculator Navigation Tabs -->
+            <div class="calc-tabs">
+                <div class="calc-tab active" data-tab="personal">Personal Matrix</div>
+                <div class="calc-tab" data-tab="compatibility">Compatibility</div>
+                <div class="calc-tab" data-tab="financial">Financial Potential</div>
+                <div class="calc-tab" data-tab="child">Child Matrix</div>
+                <div class="calc-tab" data-tab="forecast">2025 Forecast</div>
+            </div>
+            
+            <div class="calculator">
+                <h2>Calculate Your Matrix</h2>
+                
+                <!-- Section 1: Date Input -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Enter Your Birth Date</span>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-group">
+                            <label for="day">Day</label>
+                            <select id="day">
+                                <option value="">Select Day</option>
+                                <!-- Days will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="month">Month</label>
+                            <select id="month">
+                                <option value="">Select Month</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="year">Year</label>
+                            <input type="number" id="year" placeholder="e.g., 1990" min="1900" max="2025">
+                        </div>
+                        <div class="input-group">
+                            <label for="gender">Gender (Optional)</label>
+                            <select id="gender">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-divider"></div>
+                
+                <!-- Section 2: Purpose and Talents -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Discover Your Life Purpose and Talents</span>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Your Destiny Matrix will reveal your unique life mission, innate talents, and the path that brings you fulfillment and success based on ancient numerology wisdom.
+                    </p>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="purpose" checked>
+                        <label for="purpose">Include detailed life purpose analysis</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="talents" checked>
+                        <label for="talents">Include talents and abilities report</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="challenges">
+                        <label for="challenges">Include challenges and obstacles analysis</label>
+                    </div>
+                </div>
+                
+                <div class="section-divider"></div>
+                
+                <!-- Section 3: Additional Options -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <i class="fas fa-cogs"></i>
+                        <span>Additional Insights</span>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Select additional areas you'd like to explore in your Destiny Matrix report:
+                    </p>
+                    
+                    <div class="additional-options">
+                        <div class="option-card" data-option="financial">
+                            <div class="option-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Financial Flow</h4>
+                            <p>Identify money channels and abundance blocks</p>
+                        </div>
+                        <div class="option-card" data-option="relationships">
+                            <div class="option-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h4>Relationships</h4>
+                            <p>Understand partnership dynamics</p>
+                        </div>
+                        <div class="option-card" data-option="health">
+                            <div class="option-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h4>Health & Energy</h4>
+                            <p>Explore physical and energetic well-being</p>
+                        </div>
+                        <div class="option-card" data-option="spiritual">
+                            <div class="option-icon">
+                                <i class="fas fa-feather-alt"></i>
+                            </div>
+                            <h4>Spiritual Path</h4>
+                            <p>Deepen your spiritual connection</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calculate Button -->
+                <button class="btn btn-primary" style="width: 100%; margin-top: 2rem; padding: 1rem;">Calculate My Matrix</button>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Free Forever</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <span>Instant Results</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-tarot-card"></i>
+                        <span>Based on Tarot</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Know Your Destiny Matrix?</h2>
+                <p>Your Destiny Matrix reveals the blueprint of your soul, encoded in your birth date</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Discover Your Purpose</h3>
+                    <p>Understand your life mission, talents, and the path that brings you fulfillment and success</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Improve Relationships</h3>
+                    <p>Learn how to build harmonious connections with partners, children, parents, and friends</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Unlock Financial Flow</h3>
+                    <p>Identify your money channels and understand what blocks your financial abundance</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Understand Others</h3>
+                    <p>Read people like an open book and comprehend their motivations and behaviors</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Overcome Obstacles</h3>
+                    <p>Recognize where difficulties appear and why life changes have been challenging</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <h3>Transform Your Energy</h3>
+                    <p>Learn to manifest the positive side of your 22 energies for spiritual and material wealth</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" style="background: var(--bg-card);">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Four simple steps to unlock the mysteries encoded in your birth date</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step fade-in">
+                    <div class="step-number">1</div>
+                    <h3>Enter Your Birth Date</h3>
+                    <p>Simply input your day, month, and year of birth into our calculator</p>
+                </div>
+                
+                <div class="step fade-in">
+                    <div class="step-number">2</div>
+                    <h3>Instant Calculation</h3>
+                    <p>Our system calculates your unique matrix based on 22 Tarot arcanas</p>
+                </div>
+                
+                <div class="step fade-in">
+                    <div class="step-number">3</div>
+                    <h3>Explore Your Matrix</h3>
+                    <p>Discover your energies, talents, challenges, and life purpose</p>
+                </div>
+                
+                <div class="step fade-in">
+                    <div class="step-number">4</div>
+                    <h3>Download & Apply</h3>
+                    <p>Save your personalized report and begin your transformation journey</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Matrix Diagram Section -->
+    <section id="matrix-diagram">
+        <div class="container">
+            <div class="section-title">
+                <h2>Interactive Matrix Diagram</h2>
+                <p>Click on any energy point to explore its meaning in your life</p>
+            </div>
+            
+            <div class="matrix-container">
+                <div class="matrix">
+                    <div class="matrix-circle outer"></div>
+                    <div class="matrix-circle inner"></div>
+                    <div class="matrix-circle center">
+                        <span>Center</span>
+                    </div>
+                    
+                    <!-- Matrix Points -->
+                    <div class="matrix-point" style="top: 20%; left: 50%; transform: translate(-50%, -50%);">1</div>
+                    <div class="matrix-point" style="top: 50%; left: 80%; transform: translate(-50%, -50%);">2</div>
+                    <div class="matrix-point" style="top: 80%; left: 50%; transform: translate(-50%, -50%);">3</div>
+                    <div class="matrix-point" style="top: 50%; left: 20%; transform: translate(-50%, -50%);">4</div>
+                </div>
+            </div>
+            
+            <div class="benefits-grid" style="margin-top: 3rem;">
+                <div class="benefit-card">
+                    <h3>Spiritual Mission</h3>
+                    <p>Arcana 11</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Heaven</h3>
+                    <p>Arcana 8</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Earth</h3>
+                    <p>Arcana 15</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Past</h3>
+                    <p>Arcana 3</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Center</h3>
+                    <p>Arcana 22</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Types Section -->
+    <section id="calculators" style="background: var(--bg-card);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Explore All Calculation Types</h2>
+                <p>Choose the calculator that resonates with your current journey</p>
+            </div>
+            
+            <div class="calculator-types">
+                <div class="calc-card fade-in">
+                    <div class="calc-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Personal Matrix</h3>
+                    <p>Discover your life purpose, talents, and soul mission through comprehensive analysis of your energies</p>
+                    <ul>
+                        <li>Life purpose</li>
+                        <li>Talents & abilities</li>
+                        <li>Energy map</li>
+                        <li>Karmic tasks</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Calculate Now</a>
+                </div>
+                
+                <div class="calc-card fade-in">
+                    <div class="calc-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Compatibility</h3>
+                    <p>Understand relationship dynamics and find the secret key to building lasting harmonious partnerships</p>
+                    <ul>
+                        <li>Partnership karma</li>
+                        <li>Common goals</li>
+                        <li>Challenges</li>
+                        <li>Growth path</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Calculate Now</a>
+                </div>
+                
+                <div class="calc-card fade-in">
+                    <div class="calc-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Child Matrix</h3>
+                    <p>Understand your child's character, develop their talents, and learn what they came to teach you</p>
+                    <ul>
+                        <li>Character traits</li>
+                        <li>Natural talents</li>
+                        <li>Parent lessons</li>
+                        <li>Development path</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Calculate Now</a>
+                </div>
+                
+                <div class="calc-card fade-in">
+                    <div class="calc-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Financial Potential</h3>
+                    <p>Identify your money channels and discover what blocks your path to financial abundance</p>
+                    <ul>
+                        <li>Income sources</li>
+                        <li>Money blocks</li>
+                        <li>Career path</li>
+                        <li>Business potential</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Calculate Now</a>
+                </div>
+                
+                <div class="calc-card fade-in">
+                    <div class="calc-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>2025 Forecast</h3>
+                    <p>Receive personalized predictions for the year ahead based on your unique energy configuration</p>
+                    <ul>
+                        <li>Your energies</li>
+                        <li>Key events</li>
+                        <li>Opportunities</li>
+                        <li>Challenges</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Calculate Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Choose Your Plan</h2>
+                <p>Select the option that best fits your spiritual journey</p>
+            </div>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3>Basic</h3>
+                        <div class="price">$0<span>/forever</span></div>
+                        <p>Essential insights for your journey</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Personal Matrix Calculation</li>
+                        <li>Basic Energy Analysis</li>
+                        <li>Life Purpose Overview</li>
+                        <li>3-Day Access to Results</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Get Started</a>
+                </div>
+                
+                <div class="pricing-card popular fade-in">
+                    <div class="pricing-header">
+                        <h3>Premium</h3>
+                        <div class="price">$29<span>/one-time</span></div>
+                        <p>Most popular for deep exploration</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>All Basic Features</li>
+                        <li>Detailed Energy Analysis</li>
+                        <li>Relationship Compatibility</li>
+                        <li>Financial Potential Report</li>
+                        <li>Lifetime Access to Results</li>
+                        <li>Personalized Recommendations</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Get Started</a>
+                </div>
+                
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3>Complete</h3>
+                        <div class="price">$49<span>/one-time</span></div>
+                        <p>Full spiritual toolkit</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>All Premium Features</li>
+                        <li>Child Matrix Analysis</li>
+                        <li>2025 Yearly Forecast</li>
+                        <li>Video Explanations</li>
+                        <li>Priority Support</li>
+                        <li>PDF Report Download</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" style="background: var(--bg-card);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about Destiny Matrix</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is Destiny Matrix?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Destiny Matrix is a numerology system based on 22 Tarot arcanas that helps you understand your life purpose, talents, challenges, and relationships through the analysis of your birth date.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How accurate is the calculation?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The calculation is based on established numerology principles that have been used for centuries. Many users report high accuracy and life-changing insights from their matrix analysis.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is my data secure?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we take your privacy seriously. We don't store personal data without your consent, and all calculations are processed securely.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I calculate for someone else?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, you can calculate matrices for family members, partners, or children to better understand your relationships and dynamics.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What if I don't understand my results?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our detailed reports include explanations for each energy and practical recommendations. Premium users also get access to video explanations and priority support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Destiny Matrix</h3>
+                    <p>Discover your life purpose and unlock your potential through the ancient wisdom of numerology and Tarot arcanas.</p>
+                    <div class="social-links" style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <a href="#" style="color: var(--text-secondary);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: var(--text-secondary);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--text-secondary);"><i class="fab fa-youtube"></i></a>
+                        <a href="#" style="color: var(--text-secondary);"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Calculators</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Personal Matrix</a></li>
+                        <li><a href="#">Compatibility</a></li>
+                        <li><a href="#">Child Matrix</a></li>
+                        <li><a href="#">Financial Potential</a></li>
+                        <li><a href="#">Yearly Forecast</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Learning Center</a></li>
+                        <li><a href="#">Tarot Arcanas Guide</a></li>
+                        <li><a href="#">Numerology Basics</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe to our newsletter for spiritual insights and updates.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Destiny Matrix. All rights reserved. | <a href="#" style="color: var(--text-secondary);">Privacy Policy</a> | <a href="#" style="color: var(--text-secondary);">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Populate day dropdown
+        const daySelect = document.getElementById('day');
+        for (let i = 1; i <= 31; i++) {
+            const option = document.createElement('option');
+            option.value = i;
+            option.textContent = i;
+            daySelect.appendChild(option);
+        }
+
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentNode;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Matrix point interactions
+        document.querySelectorAll('.matrix-point').forEach(point => {
+            point.addEventListener('click', () => {
+                const number = point.textContent;
+                alert(`You clicked on energy point ${number}. This represents one of the 22 Tarot arcanas in your Destiny Matrix.`);
+            });
+        });
+
+        // Calculator tab functionality
+        document.querySelectorAll('.calc-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                document.querySelectorAll('.calc-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // In a real app, this would change the calculator type
+                const tabName = tab.getAttribute('data-tab');
+                alert(`Switching to ${tabName} calculator. In a real application, this would change the form fields and calculations.`);
+            });
+        });
+
+        // Additional options selection
+        document.querySelectorAll('.option-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('active');
+                
+                const option = card.getAttribute('data-option');
+                if (card.classList.contains('active')) {
+                    console.log(`Added ${option} analysis to your report`);
+                } else {
+                    console.log(`Removed ${option} analysis from your report`);
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('.calculator .btn-primary').addEventListener('click', () => {
+            const day = document.getElementById('day').value;
+            const month = document.getElementById('month').value;
+            const year = document.getElementById('year').value;
+            
+            if (!day || !month || !year) {
+                alert('Please fill in all required fields to calculate your Destiny Matrix.');
+                return;
+            }
+            
+            // Get selected additional options
+            const selectedOptions = [];
+            document.querySelectorAll('.option-card.active').forEach(card => {
+                selectedOptions.push(card.getAttribute('data-option'));
+            });
+            
+            // In a real app, this would calculate the matrix
+            alert(`Calculating your Destiny Matrix for ${day}/${month}/${year}...\n\nAdditional insights selected: ${selectedOptions.join(', ') || 'None'}\n\nIn a real application, this would display your personalized matrix results.`);
+        });
+    </script>
+</body>
+</html>
